@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu progresso | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<div class="hero"><div class="wrap"><h1>📈 Meu progresso</h1><p id="intro">Acompanhe sua evolução.</p></div></div>
+<main class="wrap" id="conteudo" hidden>
+  <section class="secao"><div class="numeros"><div class="numero"><b id="n1">0</b>diagnósticos</div><div class="numero"><b id="n2">0</b>etapas concluídas</div></div></section>
+  <section class="secao"><h2>Sua evolução</h2><p class="sub">Média de Hard Skills e Soft Skills a cada diagnóstico.</p><div class="card" id="grafico"></div></section>
+  <section class="secao"><h2>Sua Rota de Desenvolvimento</h2><div id="rota"></div></section>
+  <section class="secao" style="text-align:center"><a class="btn grande" href="diagnostico.html">Fazer novo diagnóstico</a></section>
+</main>
+<div class="estreito vazio" id="vazio" hidden><div style="font-size:3rem">🌱</div><h2>Nada por aqui ainda</h2><p>Faça seu primeiro diagnóstico pra começar a acompanhar.</p><p><a class="btn grande" href="diagnostico.html">Fazer diagnóstico</a></p></div>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+if(!MN.token()) location.replace("entrar.html");
+function grafico(h){if(h.length<2){$("grafico").innerHTML='<p class="sub" style="margin:0">Refaça o diagnóstico mais tarde pra ver sua evolução aqui. 🌱</p>';return;}
+ var W=400,H=170,x0=40,x1=380,y0=140,esc=1.2;
+ function pt(k){return h.map(function(p,i){return[x0+i*(x1-x0)/(h.length-1),y0-p[k]*esc];});}
+ function linha(k,cor){var p=pt(k);return '<polyline fill="none" stroke="'+cor+'" stroke-width="3" points="'+p.map(function(q){return q.join(",")}).join(" ")+'"/>'+p.map(function(q,i){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="5" fill="'+cor+'"><title>'+h[i][k]+'%</title></circle>';}).join("");}
+ var grade=[0,50,100].map(function(v){var y=y0-v*esc;return '<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="#BFD6FB"/><text x="30" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#3b5283">'+v+'%</text>';}).join("");
+ var rot=pt("hard").map(function(q,i){var d=new Date(String(h[i].criado_em).replace(" ","T"));return '<text x="'+q[0]+'" y="160" text-anchor="middle" font-size="11" fill="#10244A">'+(isNaN(+d)?(i+1):d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))+'</text>';}).join("");
+ $("grafico").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Evolução">'+grade+rot+linha("soft","#0A2E73")+linha("hard","#1264E6")+'</svg><div class="leg"><span><i style="background:#1264E6"></i>Hard Skills</span><span><i style="background:#0A2E73"></i>Soft Skills</span></div>';}
+MN.api("GET","/api/painel").then(function(d){
+ if(d.vazio){$("vazio").hidden=false;return;}$("conteudo").hidden=false;
+ $("n1").textContent=d.historico.length;var f=d.rota.filter(function(e){return e.concluida}).length;$("n2").textContent=f+" de "+d.rota.length;
+ $("intro").textContent=d.historico.length<2?"Você deu o primeiro passo! Refaça mais tarde pra ver a evolução.":"Você já fez "+d.historico.length+" diagnósticos.";
+ grafico(d.historico);
+ $("rota").innerHTML=d.rota.length?d.rota.map(function(e){return '<label class="rota-card'+(e.concluida?" feito":"")+'"><input type="checkbox" data-id="'+e.id+'"'+(e.concluida?" checked":"")+'><span><span class="t">'+MN.esc(e.texto)+'</span><small>Desenvolve: '+MN.esc(e.dimensao)+'</small></span></label>';}).join(""):'<div class="card">🎉 Nenhuma etapa pendente.</div>';
+ $("rota").onchange=function(ev){var cb=ev.target,e=d.rota.filter(function(x){return String(x.id)===cb.dataset.id})[0];if(!e)return;e.concluida=cb.checked;cb.closest(".rota-card").classList.toggle("feito",cb.checked);var f=d.rota.filter(function(x){return x.concluida}).length;$("n2").textContent=f+" de "+d.rota.length;
+  MN.api("PATCH","/api/rota/"+e.id,{concluida:cb.checked}).catch(function(x){cb.checked=!cb.checked;alert(x.message);});};
+}).catch(function(x){if(x.status===401)location.replace("entrar.html");});
+
+</script></body></html>

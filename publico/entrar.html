@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<div class="hero"><div class="wrap"><h1>Bem-vindo(a) ao Meu Norte</h1><p>Crie sua conta para montar seu perfil, fazer o diagnóstico e salvar seus resultados.</p></div></div>
+<main class="estreito"><div class="caixa">
+  <div class="abas" role="tablist">
+    <button type="button" role="tab" id="ab-login" aria-selected="true">Já tenho conta</button>
+    <button type="button" role="tab" id="ab-cad" aria-selected="false">Criar conta</button>
+  </div>
+  <form id="form" novalidate>
+    <div id="so-cad" hidden>
+      <label class="campo">Seu nome<input id="nome" autocomplete="name" maxlength="80"></label>
+      <label class="campo">Data de nascimento<input id="nasc" type="date" autocomplete="bday"></label>
+      <div id="menor" class="aviso" style="background:#FFF6E5;color:#7a4b00">Você tem entre 16 e 17 anos. Para usar o Meu Norte, confirme o consentimento de um responsável:
+        <label style="display:flex;gap:.5rem;margin-top:.5rem;font-weight:600"><input type="checkbox" id="consent"> Tenho autorização do meu responsável.</label></div>
+      <div class="dupla">
+        <label class="campo">Sexo <small class="mini">(opcional)</small>
+          <select id="sexo"><option value="nao_informado">Prefiro não informar</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option></select></label>
+        <label class="campo">Cor/raça <small class="mini">(opcional)</small>
+          <select id="cor"><option value="nao_informado">Prefiro não informar</option><option value="branca">Branca</option><option value="preta">Preta</option><option value="parda">Parda</option><option value="amarela">Amarela</option><option value="indigena">Indígena</option></select></label>
+      </div>
+      <p class="mini" id="lgpd">Guardamos só seu nome, e-mail, data de nascimento e respostas, para montar seu painel. Cor/raça é opcional e usada só em estatísticas gerais (LGPD). A senha é criptografada e você pode apagar tudo quando quiser.</p>
+    </div>
+    <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required></label>
+    <label class="campo">Senha<input id="senha" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="btn largo" id="enviar" type="submit">Entrar</button>
+    <p class="aviso" id="aviso" role="alert"></p>
+  </form>
+</div></main>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+var cad=false;
+function modo(c){cad=c;$("ab-login").setAttribute("aria-selected",!c);$("ab-cad").setAttribute("aria-selected",c);
+ $("so-cad").hidden=!c;$("enviar").textContent=c?"Criar conta":"Entrar";$("senha").autocomplete=c?"new-password":"current-password";$("aviso").className="aviso";}
+$("ab-login").onclick=function(){modo(false)};$("ab-cad").onclick=function(){modo(true)};
+function idade(v){if(!v)return null;var d=new Date(v);return Math.floor((Date.now()-d)/(365.25*864e5));}
+$("nasc") && ($("nasc").onchange=function(){var i=idade($("nasc").value);$("menor").className="aviso"+(i!==null&&i>=16&&i<18?" ver":"");});
+function proximoApos(){ MN.api("GET","/api/eu").then(function(u){ location.href=u.tem_perfil?"dashboard.html":"pre.html"; }).catch(function(){location.href="pre.html";}); }
+$("form").onsubmit=function(e){e.preventDefault();var av=$("aviso");av.className="aviso";$("enviar").disabled=true;
+ if(cad){
+   var corpo={nome:$("nome").value,email:$("email").value,senha:$("senha").value,data_nascimento:$("nasc").value,
+     sexo:$("sexo").value,cor_raca:$("cor").value,consentimento_responsavel:$("consent").checked};
+   MN.api("POST","/api/cadastro",corpo).then(function(d){MN.guardar(d.token,d.usuario.nome);location.href="pre.html";})
+     .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
+ } else {
+   MN.api("POST","/api/login",{email:$("email").value,senha:$("senha").value}).then(function(d){MN.guardar(d.token,d.usuario.nome);proximoApos();})
+     .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
+ }};
+if(MN.token()) location.replace("dashboard.html");
+if(location.hash==="#criar") modo(true);
+
+</script></body></html>

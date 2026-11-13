@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu perfil | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<main class="estreito passo">
+  <div class="prog" aria-hidden="true"><span id="barra"></span></div>
+  <p class="mini" id="passoN"></p>
+  <span class="selo" id="selo"></span>
+  <h2 class="pergunta" id="titulo" tabindex="-1"></h2>
+  <div class="opcoes" id="opcoes"></div>
+  <div class="navq"><button class="btn texto" id="voltar" type="button">← Voltar</button><button class="btn" id="continuar" type="button" hidden>Continuar</button></div>
+  <p class="aviso" id="aviso" role="alert"></p>
+</main>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+if(!MN.token()) location.replace("entrar.html");
+var ETAPAS=[
+ {k:"situacao",selo:"Sobre você",t:"Qual a sua situação hoje?",multi:false,op:[["estudando_medio","📖","Estudando (ensino médio)"],["estudando_faculdade","🎓","Estudando (faculdade)"],["trabalhando","💼","Trabalhando"],["desempregado","🔎","Desempregado(a), buscando"],["aposentado","🌻","Aposentado(a)"],["nem_nem","⏳","Nem estudo nem trabalho agora"]]},
+ {k:"escolaridade",selo:"Sobre você",t:"Até onde você estudou?",multi:false,op:[["fundamental","✏️","Ensino fundamental"],["medio_curso","📘","Ensino médio (cursando)"],["medio_completo","📗","Ensino médio completo"],["tecnico","🔧","Curso técnico"],["superior_curso","🎓","Faculdade (cursando)"],["superior_completo","🏅","Faculdade completa"]]},
+ {k:"objetivo",selo:"Seu objetivo",t:"O que você mais quer agora?",multi:false,op:[["descobrir","🧭","Descobrir uma área"],["primeiro_emprego","🚪","Meu 1º emprego"],["mudar_carreira","🔄","Mudar de carreira"],["entrar_rapido","⚡","Entrar rápido no mercado"],["qualificar","📚","Me qualificar mais"],["renda_extra","💵","Renda extra"]]},
+ {k:"tipo_caminho",selo:"Seu caminho",t:"Que tipo de caminho combina com você?",multi:false,op:[["faculdade","🎓","Faculdade"],["tecnico","🔧","Curso técnico"],["pratico","🛠️","Trabalho prático, sem diploma"],["tanto_faz","🤷","Tanto faz, quero ver tudo"]]},
+ {k:"forma_trabalho",selo:"Seu estilo",t:"Como você prefere trabalhar?",multi:false,op:[["escritorio","🏢","Escritório"],["ar_livre","🌳","Ao ar livre"],["movimento","🏃","Em movimento"],["casa","🏠","De casa"],["publico","🗣️","Com público"],["sozinho","🧘","Mais sozinho"]]},
+ {k:"temas",selo:"O que te atrai",t:"Quais temas te atraem? (escolha quantos quiser)",multi:true,op:[["cuidar","💙","Cuidar de pessoas"],["tecnologia","💻","Tecnologia"],["numeros","🔢","Números e análise"],["arte","🎨","Criar e arte"],["maos","🔧","Trabalhar com as mãos"],["natureza","🌱","Natureza e animais"],["negocios","💰","Negócios e vendas"],["ensinar","📚","Ensinar"],["seguranca","🦺","Segurança"],["atendimento","🤝","Atendimento ao público"]]}
+];
+var i=0, resp={temas:[]};
+function render(){
+ var et=ETAPAS[i];
+ $("barra").style.width=(i/ETAPAS.length*100)+"%";$("passoN").textContent="Passo "+(i+1)+" de "+ETAPAS.length;
+ $("selo").textContent=et.selo;$("titulo").textContent=et.t;$("titulo").focus();
+ $("opcoes").className="opcoes"+(et.op.length>4?" duas":"");
+ $("opcoes").innerHTML=et.op.map(function(o){var sel=et.multi?resp.temas.indexOf(o[0])>=0:resp[et.k]===o[0];
+   return '<button type="button" class="opcao" data-v="'+o[0]+'" aria-pressed="'+sel+'"><span class="e" aria-hidden="true">'+o[1]+'</span>'+o[2]+'</button>';}).join("");
+ $("continuar").hidden=!et.multi;$("voltar").style.visibility=i?"visible":"hidden";
+}
+$("opcoes").onclick=function(e){var b=e.target.closest(".opcao");if(!b)return;var et=ETAPAS[i],v=b.dataset.v;
+ if(et.multi){var k=resp.temas.indexOf(v);if(k>=0)resp.temas.splice(k,1);else resp.temas.push(v);b.setAttribute("aria-pressed",resp.temas.indexOf(v)>=0);}
+ else{resp[et.k]=v;Array.prototype.forEach.call($("opcoes").children,function(x){x.setAttribute("aria-pressed",x===b)});setTimeout(prox,240);}};
+function prox(){ if(i<ETAPAS.length-1){i++;render();} else enviar(); }
+$("continuar").onclick=prox;$("voltar").onclick=function(){if(i){i--;render();}};
+function enviar(){$("barra").style.width="100%";$("continuar").disabled=true;
+ MN.api("POST","/api/perfil",resp).then(function(){location.href="diagnostico.html";})
+  .catch(function(x){$("aviso").textContent=x.message;$("aviso").className="aviso ver";$("continuar").disabled=false;});}
+render();
+
+</script></body></html>

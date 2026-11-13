@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorar áreas | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<div class="hero"><div class="wrap"><h1>🗺️ Explore as áreas</h1><p>22 grandes áreas e mais de 100 profissões — com faculdade, técnico e sem diploma. ★ marca as mais fortes em Manaus.</p></div></div>
+<main class="wrap">
+  <section class="secao"><label style="font-weight:600"><input type="checkbox" id="semdip"> Mostrar só profissões sem diploma</label></section>
+  <div id="lista"></div>
+</main>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+var dados=null,filtro=false;
+function tag(c){if(c.exige_diploma)return '<span class="tag diploma">faculdade</span>';if(c.nivel==="tecnico")return '<span class="tag tecnico">técnico</span>';return '<span class="tag pratico">sem diploma</span>';}
+function render(){var h=dados.eixos.map(function(e){var cs=e.carreiras.filter(function(c){return !filtro||!c.exige_diploma;});if(!cs.length)return"";
+  return '<section class="secao"><h2>'+(e.icone||"")+" "+MN.esc(e.nome)+(e.destaque_regional?' <span class="chip reg">★ Forte em Manaus</span>':"")+'</h2><p class="sub">'+MN.esc(e.descricao||"")+'</p><ul class="lista-carr">'+
+   cs.map(function(c){return '<li><span>'+MN.esc(c.nome)+" "+tag(c)+(c.destaque_regional?' ★':"")+'</span></li>';}).join("")+'</ul></section>';}).join("");
+ $("lista").innerHTML=h;}
+$("semdip").onchange=function(){filtro=this.checked;render();};
+MN.api("GET","/api/areas").then(function(d){dados=d;render();}).catch(function(x){$("lista").innerHTML='<p class="aviso ver">'+MN.esc(x.message)+'</p>';});
+
+</script></body></html>

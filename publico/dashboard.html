@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu norte | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<div class="hero"><div class="wrap"><h1 id="ola">Olá! 👋</h1><p id="intro">Carregando o seu norte...</p></div></div>
+<main class="wrap" id="conteudo" hidden>
+  <section class="secao"><h2>✨ Suas áreas de destaque</h2><p class="sub">As que mais combinam com você hoje.</p><div class="grade" id="top3"></div></section>
+  <section class="secao"><h2>🎯 Profissões que combinam com você</h2><p class="sub">Uma amostra com faculdade, técnico e também sem diploma. É uma sugestão pra explorar.</p><div class="grade" id="carreiras"></div></section>
+  <section class="secao"><h2>🗺️ Explore todas as áreas</h2><p class="sub">Toque numa área pra ver as profissões dela.</p><div class="tiles" id="tiles"></div><div class="card" id="painel-area" style="margin-top:1rem"></div></section>
+  <section class="secao"><h2>💪 Pontos fortes e onde crescer</h2>
+    <div class="grade"><div class="card"><h3 style="margin:0 0 .5rem">Pontos fortes</h3><div id="fortes"></div></div><div class="card"><h3 style="margin:0 0 .5rem">Para desenvolver</h3><div id="crescer"></div></div></div>
+    <details class="faq" style="margin-top:1rem"><summary>Ver todas as minhas competências</summary><div id="skills" style="margin-top:1rem"></div></details></section>
+  <section class="secao" id="sec-move"><h2>💙 O que te move</h2><p class="sub">Seus interesses — não são defeitos, mostram o que faz sentido pra você.</p><div id="movem"></div></section>
+  <section class="secao"><h2>🚀 Sua Rota de Desenvolvimento</h2><p class="sub">Passos práticos pra fortalecer o que você quer melhorar.</p><div id="rota"></div><p class="progresso" id="prog" aria-live="polite"></p></section>
+  <section class="secao" style="text-align:center"><a class="btn grande" href="diagnostico.html">Refazer diagnóstico</a> <a class="btn contorno grande" href="progresso.html">Ver minha evolução</a></section>
+</main>
+<div class="estreito vazio" id="vazio" hidden><div style="font-size:3rem">🌱</div><h2>Seu norte ainda não foi descoberto</h2><p>Faça o diagnóstico e volte aqui pra ver as áreas e profissões que combinam com você.</p><p><a class="btn grande" href="diagnostico.html">Fazer meu diagnóstico</a></p></div>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+if(!MN.token()) location.replace("entrar.html");
+var D=null,aberta=null,maisArea=false;
+function barra(n,v,extra,cls){return '<div class="item '+(cls||"")+'"><div class="rot"><span>'+MN.esc(n)+(extra?' <small>'+extra+'</small>':"")+'</span><span>'+v+'%</span></div><div class="trilho" role="img" aria-label="'+MN.esc(n)+': '+v+'%"><span style="width:'+v+'%"></span></div></div>';}
+function tags(k){var t="";if(k.destaque_regional)t+='<span class="chip reg">★ Forte em Manaus</span>';
+ if(k.exige_diploma)t+='<span class="tag diploma">faculdade</span>';else if(k.nivel==="tecnico")t+='<span class="tag tecnico">técnico</span>';else t+='<span class="tag pratico">sem diploma</span>';return t;}
+function cartaoCarr(k){return '<article class="card carr"><div class="topo-c"><h3>'+MN.esc(k.nome)+'</h3><span class="pct">'+k.afinidade+'%</span></div><small>'+(k.icone||"")+" "+MN.esc(k.area)+'</small><div style="margin-top:.4rem">'+tags(k)+'</div>'+
+  (k.motivos&&k.motivos.length?'<p class="porque">Combina porque você tem afinidade com <b>'+k.motivos.map(MN.esc).join('</b> e <b>')+'</b>.</p>':"")+'</article>';}
+function areaAberta(){var a=D.areas.filter(function(x){return x.nome===aberta})[0];if(!a)return;
+ var lista=D.carreiras.filter(function(k){return k.area===aberta}),n=maisArea?lista.length:6;
+ $("painel-area").innerHTML='<h3>'+(a.icone||"")+" "+MN.esc(a.nome)+' <span class="chip">'+a.afinidade+'% de afinidade</span></h3><div class="grade" style="margin-top:.6rem">'+lista.slice(0,n).map(cartaoCarr).join("")+'</div>'+
+  (lista.length>6?'<button type="button" class="btn contorno mais" id="mais">'+(maisArea?"Mostrar menos":"Ver as "+lista.length+" profissões")+'</button>':"");
+ var m=$("mais");if(m)m.onclick=function(){maisArea=!maisArea;areaAberta();};
+ Array.prototype.forEach.call($("tiles").children,function(t){t.setAttribute("aria-pressed",t.dataset.nome===aberta)});}
+function mostrar(d){D=d;$("ola").textContent="Olá, "+d.nome+"! 👋";
+ if(d.vazio){$("intro").textContent="Seu painel está esperando o primeiro diagnóstico.";$("vazio").hidden=false;return;}
+ var t3=d.areas.slice(0,3);
+ $("intro").textContent="Seu perfil combina muito com "+t3.map(function(a){return a.nome}).join(", ").replace(/, ([^,]*)$/," e $1")+".";
+ $("conteudo").hidden=false;
+ $("top3").innerHTML=t3.map(function(a,idx){var cs=d.carreiras.filter(function(k){return k.area===a.nome}).slice(0,3);
+   return '<article class="card destaque"><div class="ico" aria-hidden="true">'+(a.icone||"")+'</div><div class="pct">'+a.afinidade+'%</div><h3>'+(idx+1)+"º · "+MN.esc(a.nome)+(a.destaque_regional?' <span class="chip reg">★ Manaus</span>':"")+'</h3>'+cs.map(function(k){return '<span class="chip">'+MN.esc(k.nome)+'</span>';}).join("")+'</article>';}).join("");
+ var cont={},dest=[];d.carreiras.forEach(function(k){cont[k.area]=(cont[k.area]||0)+1;if(cont[k.area]<=2&&dest.length<6)dest.push(k);});
+ $("carreiras").innerHTML=dest.map(cartaoCarr).join("");
+ $("tiles").innerHTML=d.areas.map(function(a){return '<button type="button" class="tile" data-nome="'+MN.esc(a.nome)+'" aria-pressed="false"><span class="ico" aria-hidden="true">'+(a.icone||"")+'</span><b>'+MN.esc(a.nome)+'</b><span class="p">'+a.afinidade+'%</span></button>';}).join("");
+ $("tiles").onclick=function(e){var b=e.target.closest(".tile");if(!b)return;aberta=b.dataset.nome;maisArea=false;areaAberta();};
+ aberta=t3[0].nome;areaAberta();
+ var tec=d.competencias.filter(function(c){return c.tipo!=="Interesse"}),mv=d.competencias.filter(function(c){return c.tipo==="Interesse"});
+ $("fortes").innerHTML=tec.slice(0,3).map(function(c){return '<span class="chip forte">'+MN.esc(c.nome)+" · "+c.percentual+'%</span>';}).join("")||"—";
+ $("crescer").innerHTML=tec.slice(-3).reverse().map(function(c){return '<span class="chip cres">'+MN.esc(c.nome)+" · "+c.percentual+'%</span>';}).join("")||"—";
+ $("skills").innerHTML=tec.map(function(c){return barra(c.nome,c.percentual,c.tipo,c.percentual<50?"lacuna":"");}).join("");
+ if(mv.length) $("movem").innerHTML=mv.map(function(c){return '<span class="chip">'+MN.esc(c.nome)+" · "+c.percentual+'%</span>';}).join(""); else $("sec-move").hidden=true;
+ var r=$("rota");
+ if(!d.rota.length) r.innerHTML='<div class="card">🎉 Nenhuma competência ficou abaixo de 60%. Sem etapas pendentes agora!</div>';
+ else r.innerHTML=d.rota.map(function(e){return '<label class="rota-card'+(e.concluida?" feito":"")+'"><input type="checkbox" data-id="'+e.id+'"'+(e.concluida?" checked":"")+'><span><span class="t">'+MN.esc(e.texto)+'</span><small>Desenvolve: '+MN.esc(e.dimensao)+'</small></span></label>';}).join("");
+ function prog(){var t=d.rota.length,f=d.rota.filter(function(e){return e.concluida}).length;$("prog").textContent=!t?"":f===t?"🎉 Rota concluída! Que orgulho!":f?("Você já concluiu "+f+" de "+t+" etapas."):"Comece marcando a primeira etapa. 💪";}
+ prog();
+ r.onchange=function(ev){var cb=ev.target,e=d.rota.filter(function(x){return String(x.id)===cb.dataset.id})[0];if(!e)return;e.concluida=cb.checked;cb.closest(".rota-card").classList.toggle("feito",cb.checked);prog();
+  MN.api("PATCH","/api/rota/"+e.id,{concluida:cb.checked}).catch(function(x){cb.checked=!cb.checked;e.concluida=cb.checked;cb.closest(".rota-card").classList.toggle("feito",cb.checked);prog();alert(x.message);});};
+}
+MN.api("GET","/api/painel").then(mostrar).catch(function(x){if(x.status===401)location.replace("entrar.html");else $("intro").textContent=x.message;});
+
+</script></body></html>

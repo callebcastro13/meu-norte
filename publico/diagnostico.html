@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<main class="estreito passo">
+  <section id="intro" class="card" style="text-align:center">
+    <div style="font-size:3rem" aria-hidden="true">🧭</div>
+    <h1 style="font-size:1.9rem;color:var(--escuro)">Seu diagnóstico personalizado</h1>
+    <p>Com base no seu perfil, escolhemos as afirmações certas pra você. Responda de <b>1</b> (discordo) a <b>5</b> (concordo). Sem resposta certa — seja sincero. 💙</p>
+    <button class="btn grande" id="comecar" type="button" disabled>Carregando...</button>
+    <p class="aviso" id="aviso0" role="alert"></p>
+  </section>
+  <section id="quiz" hidden>
+    <div class="prog" aria-hidden="true"><span id="barra"></span></div>
+    <p class="mini" id="contagem" aria-live="polite"></p>
+    <span class="selo" id="selo"></span>
+    <h2 class="pergunta" id="texto" tabindex="-1"></h2>
+    <div class="opcoes" id="opcoes" role="group" aria-labelledby="texto"></div>
+    <div class="navq"><button class="btn texto" id="voltar" type="button">← Voltar</button><button class="btn texto" id="pular" type="button">Pular →</button></div>
+  </section>
+  <section id="fim" class="card" style="text-align:center" hidden>
+    <div style="font-size:3rem">✨</div><h2 style="color:var(--escuro)">Pronto!</h2>
+    <p id="msg-fim"></p>
+    <button class="btn grande" id="ver" type="button">Ver meu norte</button>
+    <p><button class="btn texto" id="revisar" type="button">← Revisar</button></p>
+    <p class="aviso" id="aviso2" role="alert"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+if(!MN.token()) location.replace("entrar.html");
+var G={Interesse:["💙 O que te move","O que você gosta e valoriza."],Hard:["🛠️ Suas habilidades","Conhecimentos e técnicas."],Soft:["🤝 Seu jeito","Como você age com pessoas e tarefas."]};
+var OP=[[1,"😕","Discordo totalmente"],[2,"🙁","Discordo"],[3,"😐","Mais ou menos"],[4,"🙂","Concordo"],[5,"😍","Concordo totalmente"]];
+var perguntas=[],resp={},i=0;
+MN.api("GET","/api/perguntas").then(function(d){perguntas=d.perguntas;if(!perguntas.length){$("comecar").textContent="Sem perguntas";return;}$("comecar").disabled=false;$("comecar").textContent="Bora começar";})
+ .catch(function(x){ if(x.status===409){location.href="pre.html";return;} $("aviso0").textContent=x.message;$("aviso0").className="aviso ver"; });
+function tela(q){$("intro").hidden=q!=="intro";$("quiz").hidden=q!=="quiz";$("fim").hidden=q!=="fim";}
+function mostrar(){var p=perguntas[i],t=G[p.grupo]||["",""];
+ $("barra").style.width=(i/perguntas.length*100)+"%";$("contagem").textContent="Afirmação "+(i+1)+" de "+perguntas.length;
+ $("selo").textContent=t[0];$("texto").textContent=p.texto;$("texto").focus();
+ $("opcoes").innerHTML=OP.map(function(o){return '<button type="button" class="opcao" data-n="'+o[0]+'" aria-pressed="'+(resp[p.id]===o[0])+'"><span class="e" aria-hidden="true">'+o[1]+'</span>'+o[2]+'</button>';}).join("");
+ $("voltar").style.visibility=i?"visible":"hidden";}
+function prox(){ if(i<perguntas.length-1){i++;mostrar();} else fim(); }
+function fim(){var f=perguntas.length-Object.keys(resp).length;$("barra").style.width="100%";tela("fim");
+ $("msg-fim").textContent=f?("Faltam "+f+" afirmações. Volte e responda todas."):"Respondeu tudo! Vamos ver o seu norte?";$("ver").disabled=!!f;}
+$("comecar").onclick=function(){tela("quiz");mostrar();};
+$("opcoes").onclick=function(e){var b=e.target.closest(".opcao");if(!b)return;resp[perguntas[i].id]=+b.dataset.n;
+ Array.prototype.forEach.call($("opcoes").children,function(x){x.setAttribute("aria-pressed",x===b)});setTimeout(prox,240);};
+$("voltar").onclick=function(){if(i){i--;mostrar();}};$("pular").onclick=prox;
+$("revisar").onclick=function(){i=perguntas.findIndex(function(p){return !resp[p.id]});if(i<0)i=perguntas.length-1;tela("quiz");mostrar();};
+$("ver").onclick=function(){$("ver").disabled=true;$("ver").textContent="Calculando...";
+ MN.api("POST","/api/diagnostico",{respostas:perguntas.map(function(p){return{id:p.id,nota:resp[p.id]};})}).then(function(){location.href="dashboard.html";})
+  .catch(function(x){$("aviso2").textContent=x.message;$("aviso2").className="aviso ver";$("ver").disabled=false;$("ver").textContent="Ver meu norte";});};
+
+</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu perfil | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<main class="estreito" style="padding-block:2rem" id="conteudo" hidden>
+  <div style="display:flex;gap:1rem;align-items:center"><div class="avatar" id="avatar">?</div><div><h1 style="font-size:1.8rem" id="nome-t">Meu perfil</h1><p class="mini" id="email-t" style="margin:0"></p></div></div>
+  <div class="numeros" style="margin-block:1.5rem"><div class="numero"><b id="n-diag">0</b>diagnósticos feitos</div><div class="numero"><b id="n-perfil">—</b>pré-questionário</div></div>
+  <div class="caixa"><h2 style="font-size:1.3rem">Seu perfil</h2><div id="resumo" class="mini"></div><p style="margin-top:1rem"><a class="btn contorno" href="pre.html">Refazer o pré-questionário</a></p></div>
+  <div class="caixa"><h2 style="font-size:1.3rem">Privacidade</h2><p class="mini">Guardamos só o necessário e você pode apagar tudo. Cor/raça, quando informada, é usada só em estatísticas gerais (LGPD).</p>
+    <button class="btn contorno" id="apagar" type="button">Apagar minha conta e meus dados</button></div>
+</main>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+
+if(!MN.token()) location.replace("entrar.html");
+var MAP={situacao:{estudando_medio:"Estudando (ensino médio)",estudando_faculdade:"Estudando (faculdade)",trabalhando:"Trabalhando",desempregado:"Desempregado(a), buscando",aposentado:"Aposentado(a)",nem_nem:"Nem estudo nem trabalho"},
+ escolaridade:{fundamental:"Fundamental",medio_curso:"Médio (cursando)",medio_completo:"Médio completo",tecnico:"Técnico",superior_curso:"Faculdade (cursando)",superior_completo:"Faculdade completa"},
+ objetivo:{descobrir:"Descobrir uma área",primeiro_emprego:"1º emprego",mudar_carreira:"Mudar de carreira",entrar_rapido:"Entrar rápido no mercado",qualificar:"Me qualificar",renda_extra:"Renda extra"},
+ tipo_caminho:{faculdade:"Faculdade",tecnico:"Técnico",pratico:"Prático, sem diploma",tanto_faz:"Tanto faz"},
+ forma_trabalho:{escritorio:"Escritório",ar_livre:"Ao ar livre",movimento:"Em movimento",casa:"De casa",publico:"Com público",sozinho:"Mais sozinho"}};
+MN.api("GET","/api/eu").then(function(u){
+ $("conteudo").hidden=false;$("avatar").textContent=u.nome.charAt(0).toUpperCase();$("nome-t").textContent=u.nome;$("email-t").textContent=u.email;
+ $("n-diag").textContent=u.diagnosticos;$("n-perfil").textContent=u.tem_perfil?"✓ feito":"pendente";
+ var p=u.perfil,l=[];if(p){for(var k in MAP){if(p[k]&&MAP[k][p[k]])l.push("<b>"+({situacao:"Situação",escolaridade:"Escolaridade",objetivo:"Objetivo",tipo_caminho:"Caminho",forma_trabalho:"Estilo"}[k])+":</b> "+MAP[k][p[k]]);}}
+ if(u.temas&&u.temas.length)l.push("<b>Interesses:</b> "+u.temas.length+" temas");
+ $("resumo").innerHTML=l.length?l.join("<br>"):"Você ainda não respondeu o pré-questionário.";
+}).catch(function(){location.replace("entrar.html");});
+$("apagar").onclick=function(){if(confirm("Isso apaga sua conta, diagnósticos e rota para sempre. Continuar?"))MN.api("DELETE","/api/eu").then(function(){MN.sair();location.href="index.html";}).catch(function(x){alert(x.message);});};
+
+</script></body></html>

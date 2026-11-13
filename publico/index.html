@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Início | Meu Norte</title><link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body>
+<header id="cab"></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Descubra para onde ir na sua carreira</h1>
+  <p>O Meu Norte é uma bússola gratuita que ajuda você a conhecer suas competências e as áreas e profissões que mais combinam com o seu momento de vida. Para jovens, adultos e também para quem já tem estrada.</p>
+  <a class="btn grande" href="entrar.html">Começar agora</a>
+</div></div>
+<main class="wrap">
+  <section class="secao"><h2>Como funciona, em 3 passos</h2>
+    <ol class="passos">
+      <li><b>Conte sobre você</b>Um pré-questionário rápido sobre sua situação, interesses e objetivos.</li>
+      <li><b>Responda o diagnóstico</b>Perguntas escolhidas pro seu perfil — curto e sem enrolação.</li>
+      <li><b>Receba seu norte</b>Áreas compatíveis, profissões (com e sem faculdade) e uma Rota de Desenvolvimento.</li>
+    </ol>
+    <p style="margin-top:1.2rem"><a class="btn" href="entrar.html">Criar meu perfil grátis</a> <a class="btn contorno" href="como-funciona.html">Saber mais</a></p>
+  </section>
+</main>
+<footer style="background:var(--escuro);color:#fff;padding:1.4rem 0;margin-top:1rem"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between">
+  <span>Meu Norte — guia de carreira para Manaus</span><span style="opacity:.8">Projeto acadêmico, 2026</span></div></footer>
+<script src="app.js"></script>
+<script>
+MN.cabecalho(document.getElementById("cab"));
+var $=function(i){return document.getElementById(i)};
+if(MN.token()) location.replace("dashboard.html");
+</script></body></html>
