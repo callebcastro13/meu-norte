@@ -59,7 +59,7 @@ Site_Meu_Norte/
 # 🛠 Tecnologias Utilizadas
 
 HTML5, CSS3, JavaScript, Bootstrap,
-Postgre
+Postgre,
 VSCODROID, GitHub e SQLite
 
 # ⚙ Pré-requisitos
