@@ -15,6 +15,8 @@
 
 
 # Tela de Login e Tela de Cadastro
+<img width="1600" height="1597" alt="tela de login" src="https://github.com/user-attachments/assets/a43433df-21d0-4903-906c-3de83078bbca" />
+<img width="1600" height="1125" alt="tela de cadastro" src="https://github.com/user-attachments/assets/f417bdbe-3136-4ab5-8d62-39668cbebfa9" />
 
 
 
