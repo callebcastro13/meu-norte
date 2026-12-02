@@ -58,12 +58,14 @@ Site_Meu_Norte/
 
 # 🛠 Tecnologias Utilizadas
 
-HTML5, CSS3, JavaScript e Bootstrap
+HTML5, CSS3, JavaScript, Bootstrap,
 Postgre
-VSCODROID e GitHub
+VSCODROID, GitHub e SQLite
 
 # ⚙ Pré-requisitos
+Antes de começar, você precisará ter:
 
+Navegador web moderno
 # ⚙ Configuração
 
 # 🔍​ Como Executar o Projeto
