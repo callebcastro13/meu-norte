@@ -79,10 +79,33 @@ Site_Meu_Norte/
 
 # Opção 1: Diretamente no Navegador
 
+```bash
+# Clone o repositório
+git clone [https://github.com/seu-usuario/meu-norte.git](https://github.com/seu-usuario/meu-norte.git)
+
+# Navegue até a pasta do projeto
+cd meu-norte
+
+# Inicie o servidor Node.js (API REST + SQLite)
+node server.js
+```
+
+Acesse `http://localhost:3000` (ou a porta configurada no seu servidor) no navegador.
 
 # Opção 2: Com Servidor Local
 
+```bash
+# Clone o repositório
+git clone [https://github.com/seu-usuario/meu-norte.git](https://github.com/seu-usuario/meu-norte.git)
 
+# Navegue até a pasta
+cd meu-norte
+
+# Inicie um servidor local simples (opcional)
+npx live-server
+```
+
+Ou abra diretamente o arquivo `index.html` no navegador.
 
 # 📋 Funcionalidades Detalhadas
 
