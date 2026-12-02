@@ -27,6 +27,7 @@
 
 
 # 🚀 Funcionalidades
+```text
 ✅ Cadastrar e Gerenciar Perfil
 
 ✅ Realizar Diagnóstico de Skills
@@ -38,7 +39,7 @@
 ✅ Mapear Lacunas de Competências
 
 ✅ Exibir Dashboard de Evolução
-
+```
 # 🧩 Estrutura do Projeto
 
 ```text
