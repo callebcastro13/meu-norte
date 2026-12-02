@@ -128,4 +128,4 @@ Ou abra diretamente o arquivo `index.html` no navegador.
 * Visualização interativa dos resultados por meio de gráficos leves desenhados em **SVG** (anéis de progresso, radar de áreas e gráfico de evolução)
 * Histórico completo dos diagnósticos realizados para acompanhamento contínuo
 * Interface responsiva (adaptada para celulares e desktops) com recursos de acessibilidade conforme diretrizes **WCAG 2.2** (como ajuste de tamanho de fonte `A+`/`A-`)
-````[cite: 2, 3, 4]
+
