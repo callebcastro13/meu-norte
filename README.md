@@ -53,9 +53,15 @@ Site_Meu_Norte/
 
 # 🛠 Tecnologias Utilizadas
 
-HTML5, CSS3, JavaScript, Bootstrap,
-Postgre,
-VSCODROID, GitHub e SQLite
+| Tecnologia | Finalidade no projeto |
+| :--- | :--- |
+| **HTML5** | Estruturação das páginas e formulários |
+| **CSS3** | Estilização, layout e responsividade |
+| **JavaScript** | Interatividade e lógica da aplicação |
+| **Bootstrap** | Componentes e apoio de layout |
+| **Firebase** | Autenticação, banco/serviços e configuração |
+| **PostgreSQL / SQLite** | Persistência e consultas de dados |
+| **GitHub / VSCODROID** | Versionamento e edição de código |
 
 # ⚙ Pré-requisitos
 Antes de começar, você precisará ter:
