@@ -109,6 +109,23 @@ Ou abra diretamente o arquivo `index.html` no navegador.
 
 # 📋 Funcionalidades Detalhadas
 
+### Perfil e Acesso
+* Cadastro e gerenciamento de perfil profissional (formação, experiências, interesses e objetivos)
+* Tela de login e cadastro integradas com **Firebase**
+* Armazenamento local no navegador para uso rápido do protótipo sem barreiras pagas
 
+### Diagnóstico de Competências (Hard Skills & Soft Skills)
+* Questionário adaptativo que sorteia **12 afirmações** de um banco de **40 questões**, priorizando as ainda não respondidas
+* Avaliação em escala de **1 a 5** contemplando habilidades técnicas (Hard Skills) e comportamentais (Soft Skills)
+* Cálculo automático de médias por categoria e análise de aderência com **7 áreas profissionais** a partir de pesos específicos
 
-# Autenticação
+### Mapeamento de Lacunas e Rota de Desenvolvimento
+* Classificação automática das competências em **Pontos Fortes**, **Em Evolução** e **Lacunas**
+* Geração de uma **Rota de Desenvolvimento** personalizada com recomendações práticas focadas nas competências de menor pontuação
+* Caráter orientativo e não determinístico, permitindo ao usuário escolher quais metas deseja assumir
+
+### Dashboard de Evolução e Acessibilidade
+* Visualização interativa dos resultados por meio de gráficos leves desenhados em **SVG** (anéis de progresso, radar de áreas e gráfico de evolução)
+* Histórico completo dos diagnósticos realizados para acompanhamento contínuo
+* Interface responsiva (adaptada para celulares e desktops) com recursos de acessibilidade conforme diretrizes **WCAG 2.2** (como ajuste de tamanho de fonte `A+`/`A-`)
+````[cite: 2, 3, 4]
