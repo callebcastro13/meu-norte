@@ -64,9 +64,11 @@ Site_Meu_Norte/
 | **GitHub / VSCODROID** | Versionamento e edição de código |
 
 # ⚙ Pré-requisitos
-Antes de começar, você precisará ter:
 
-Navegador web moderno
+* Navegador web atualizado (Chrome, Edge, Firefox etc.)
+* Conta e projeto configurados no **Firebase** (conforme `FIREBASE_SETUP.md`)
+* Ambiente de desenvolvimento ou servidor local (ex.: VS Code / VSCODROID, Live Server)
+
 # ⚙ Configuração
 
 # 🔍​ Como Executar o Projeto
