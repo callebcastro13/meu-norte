@@ -11,7 +11,7 @@
 # **Tela Inicial**
 
 ![Texto alternativo descrevendo a imagem](assets/<img width="969" height="1600" alt="tela inicial" src="https://github.com/user-attachments/assets/cb81ffc0-0449-4899-920e-4ba9f72d5b7b" />
-)
+
 
 
 # Tela de Login e Tela de Cadastro
