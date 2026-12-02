@@ -71,6 +71,10 @@ Site_Meu_Norte/
 
 # ⚙ Configuração
 
+1. Certifique-se de ter o **Node.js** instalado em seu ambiente para executar o servidor back-end e a API REST.
+2. Configure o projeto e as credenciais no console do **Firebase**, inserindo as chaves correspondentes no arquivo `firebase-config.js` (consulte `FIREBASE_SETUP.md` para instruções detalhadas).
+3. Verifique o banco de dados relacional (**SQLite** em ambiente local ou **PostgreSQL** na versão em nuvem) para garantir o armazenamento das afirmações, pesos das competências e histórico de diagnósticos.
+
 # 🔍​ Como Executar o Projeto
 
 # Opção 1: Diretamente no Navegador
