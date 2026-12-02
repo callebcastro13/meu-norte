@@ -37,23 +37,17 @@
 # 🧩 Estrutura do Projeto
 
 Site_Meu_Norte/
-│
-├── index.html              # Página inicial
-├── login.html              # Página de login
-├── cadastro.html           # Página de cadastro
-├── portal.html             # Área principal do site
-│
-├── styles.css              # Estilos principais
-├── login-styles.css        # Estilos da tela de login
-├── cadastro-styles.css     # Estilos do formulário de cadastro
-│
-├── script.js               # Scripts principais
-├── firebase-config.js      # Configuração do Firebase
-├── menu-fix.js             # Correção do menu lateral
-│
-├── imagens/                # Ícones e logotipos
-└── FIREBASE_SETUP.md       # Instruções de configuração do Firebase
-
+├── index.html            # Página inicial
+├── login.html            # Página de login
+├── cadastro.html         # Página de cadastro
+├── styles.css            # Estilos principais
+├── login-styles.css      # Estilos da tela de login
+├── cadastro-styles.css   # Estilos do formulário de cadastro
+├── script.js             # Scripts principais
+├── firebase-config.js    # Configuração do Firebase
+├── menu-fix.js           # Correção do menu lateral
+├── imagens/              # Ícones e logotipos
+└── FIREBASE_SETUP.md     # Instruções de configuração do Firebase
 
 
 # 🛠 Tecnologias Utilizadas
