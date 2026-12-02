@@ -36,6 +36,7 @@
 
 # 🧩 Estrutura do Projeto
 
+```text
 Site_Meu_Norte/
 ├── index.html            # Página inicial
 ├── login.html            # Página de login
@@ -48,7 +49,7 @@ Site_Meu_Norte/
 ├── menu-fix.js           # Correção do menu lateral
 ├── imagens/              # Ícones e logotipos
 └── FIREBASE_SETUP.md     # Instruções de configuração do Firebase
-
+```
 
 # 🛠 Tecnologias Utilizadas
 
