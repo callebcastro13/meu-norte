@@ -1,8 +1,19 @@
 {
   "name": "meu-norte",
   "version": "2.0.0",
-  "description": "Meu Norte 2.0 - orientação de carreira (Node.js + PostgreSQL)",
-  "scripts": { "start": "node servidor.js" },
-  "dependencies": { "pg": "^8.13.1" },
-  "engines": { "node": ">=18" }
+  "description": "Meu Norte 2.0 - plataforma gratuita de orientação profissional para Manaus (Node.js + PostgreSQL)",
+  "main": "servidor.js",
+  "scripts": {
+    "start": "node servidor.js",
+    "dev": "node --env-file=.env servidor.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "keywords": ["orientacao-profissional", "carreira", "node", "postgresql", "manaus", "tcc"],
+  "author": "Calleb dos Santos Castro, Vinícius Eduardo Evangelista da Cruz, Vitor Bernardo Lima Rodrigues",
+  "private": true
 }
