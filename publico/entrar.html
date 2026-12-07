@@ -1,58 +1,199 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrar | Meu Norte</title><link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css"></head><body>
-<header id="cab"></header>
-
-<div class="hero"><div class="wrap"><h1>Bem-vindo(a) ao Meu Norte</h1><p>Crie sua conta para montar seu perfil, fazer o diagnóstico e salvar seus resultados.</p></div></div>
-<main class="estreito"><div class="caixa">
-  <div class="abas" role="tablist">
-    <button type="button" role="tab" id="ab-login" aria-selected="true">Já tenho conta</button>
-    <button type="button" role="tab" id="ab-cad" aria-selected="false">Criar conta</button>
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar | Meu Norte</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="visual.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arara" viewBox="0 0 160 120">
+      <path d="M70 55 C30 30 8 34 0 50 C24 44 46 48 64 62 Z" fill="#12489e"/>
+      <path d="M70 55 C36 38 16 40 6 52 C28 48 48 52 66 64 Z" fill="#2f73c4"/>
+      <path d="M70 56 C44 46 26 48 18 58 C38 56 54 58 68 66 Z" fill="#5a9ff0"/>
+      <path d="M90 55 C130 30 152 34 160 50 C136 44 114 48 96 62 Z" fill="#12489e"/>
+      <path d="M90 55 C124 38 144 40 154 52 C132 48 112 52 94 64 Z" fill="#2f73c4"/>
+      <path d="M90 56 C116 46 134 48 142 58 C122 56 106 58 92 66 Z" fill="#5a9ff0"/>
+      <path d="M74 70 C70 95 72 112 78 120 C82 106 85 88 85 70 Z" fill="#123f86"/>
+      <path d="M80 70 C84 96 90 110 96 118 C92 100 90 84 86 70 Z" fill="#2f73c4"/>
+      <ellipse cx="80" cy="64" rx="16" ry="22" fill="#1b5bbf"/>
+      <circle cx="80" cy="40" r="13" fill="#2466c9"/>
+      <circle cx="82" cy="42" r="6.6" fill="#f2d14a"/>
+      <path d="M90 36 q15 -2 18 7 q-12 5 -19 1 Z" fill="#12233a"/>
+      <circle cx="82" cy="39" r="2.4" fill="#12233a"/>
+    </symbol>
+    <symbol id="t-estet" viewBox="0 0 64 64">
+      <g fill="none" stroke="#1f6fc9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 11v9a9 9 0 0018 0v-9"/><path d="M27 39a14 14 0 0028 0v-6"/></g>
+      <circle cx="18" cy="10" r="4" fill="#1f6fc9"/><circle cx="36" cy="10" r="4" fill="#1f6fc9"/>
+      <circle cx="55" cy="29" r="7.5" fill="#e7a73a"/><circle cx="55" cy="29" r="3.2" fill="#fff"/>
+    </symbol>
+    <symbol id="t-capacete" viewBox="0 0 64 64">
+      <path d="M8 41a24 24 0 0148 0z" fill="#e7a73a"/>
+      <rect x="26" y="15" width="12" height="19" rx="4" fill="#f4c56a"/>
+      <path d="M24 41c0-11 2-19 8-19s8 8 8 19" fill="none" stroke="#c9881f" stroke-width="3"/>
+      <path d="M4 41h56v5a3 3 0 01-3 3H7a3 3 0 01-3-3z" fill="#1f6fc9"/>
+    </symbol>
+    <symbol id="t-chave" viewBox="0 0 64 64">
+      <path d="M45 7a12 12 0 00-15 15L9 43a6 6 0 108 8l21-21A12 12 0 1057 19l-7 7-6-1-1-6z" fill="#64788f"/>
+      <path d="M45 7a12 12 0 00-12 10 12 12 0 0014 14 12 12 0 0010-12l-7 7-6-1-1-6z" fill="#8c9fb5"/>
+      <circle cx="15" cy="47" r="3" fill="#fff"/>
+    </symbol>
+    <symbol id="t-pincel" viewBox="0 0 64 64">
+      <rect x="31" y="4" width="9" height="30" rx="4" transform="rotate(37 35 19)" fill="#1f6fc9"/>
+      <path d="M17 33l12 12c-3 8-13 13-19 13 0-6 3-16 7-25z" fill="#e2623c"/>
+      <path d="M17 33l12 12 5-5-12-12z" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-capelo" viewBox="0 0 64 64">
+      <path d="M16 33v10c0 3 7 6 16 6s16-3 16-6V33l-16 7z" fill="#2b86d9"/>
+      <path d="M3 24L32 12l29 12-29 12z" fill="#0e3f8c"/>
+      <path d="M61 24v15" stroke="#e7a73a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="61" cy="41" r="3.6" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-balanca" viewBox="0 0 64 64">
+      <g stroke="#1f6fc9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 10v42M19 54h26M13 19h38"/><path d="M13 19L6 35h14zM51 19l-7 16h14z"/></g>
+      <path d="M6 35a9 7 0 0014 0zM44 35a9 7 0 0014 0z" fill="#2b86d9"/>
+      <circle cx="32" cy="10" r="4.2" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-chef" viewBox="0 0 64 64">
+      <path d="M17 35a12 12 0 01-4-23 13 13 0 0123-6 13 13 0 0123 6 12 12 0 01-4 23z" fill="#f2f7ff" stroke="#1f6fc9" stroke-width="3"/>
+      <path d="M17 35h30v11a4 4 0 01-4 4H21a4 4 0 01-4-4z" fill="#2b86d9"/>
+    </symbol>
+    <symbol id="t-laptop" viewBox="0 0 64 64">
+      <rect x="11" y="12" width="42" height="29" rx="4" fill="#0e3f8c"/>
+      <rect x="15" y="16" width="34" height="21" rx="2" fill="#7fb6ec"/>
+      <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 22l-5 5 5 5M37 22l5 5-5 5"/></g>
+      <path d="M4 45h56l-4 7a3 3 0 01-3 2H11a3 3 0 01-3-2z" fill="#2b86d9"/>
+    </symbol>
+    <symbol id="t-micro" viewBox="0 0 64 64">
+      <rect x="16" y="50" width="34" height="7" rx="3.5" fill="#0e3f8c"/>
+      <path d="M26 50c0-9 4-14 11-14" fill="none" stroke="#1f6fc9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M31 10l11 6-8 13-11-6z" fill="#2b86d9"/>
+      <path d="M27 25l6 3-6 11h11" fill="none" stroke="#0e3f8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="37" cy="14" r="3" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-lampada" viewBox="0 0 64 64">
+      <path d="M32 7a19 19 0 00-11 34c2 2 3 4 3 7h16c0-3 1-5 3-7A19 19 0 0032 7z" fill="#f4c56a"/>
+      <path d="M32 20v15M26 27l6 4 6-4" fill="none" stroke="#c9881f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 48h16v4a4 4 0 01-4 4h-8a4 4 0 01-4-4z" fill="#2b86d9"/>
+      <path d="M27 56h10" stroke="#0e3f8c" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="t-livro" viewBox="0 0 64 64">
+      <path d="M8 12c8-4 16-4 24 2v40c-8-6-16-6-24-2z" fill="#2b86d9"/>
+      <path d="M56 12c-8-4-16-4-24 2v40c8-6 16-6 24-2z" fill="#0e3f8c"/>
+      <path d="M32 14v40" stroke="#eef4fb" stroke-width="2"/>
+    </symbol>
+    <symbol id="t-marreta" viewBox="0 0 64 64">
+      <rect x="6" y="42" width="48" height="8" rx="4" transform="rotate(-36 30 46)" fill="#9a6a3a"/>
+      <rect x="30" y="8" width="24" height="18" rx="3" transform="rotate(-36 42 17)" fill="#5a708c"/>
+      <rect x="30" y="8" width="8" height="18" rx="3" transform="rotate(-36 34 17)" fill="#8c9fb5"/>
+    </symbol>
+  </defs>
+</svg>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="index.html"><span class="rose logo-img"></span>Meu Norte</a>
+  <div class="nav-links">
+    <a class="lnk txt" href="index.html">Início</a>
+    <a class="lnk txt" href="index.html#como">Como funciona</a>
+    <button class="lnk" type="button" id="nav-login">Entrar</button>
+    <button class="btn btn-primary" type="button" id="nav-cad">Criar conta</button>
   </div>
-  <form id="form" novalidate>
-    <div id="so-cad" hidden>
-      <label class="campo">Seu nome<input id="nome" autocomplete="name" maxlength="80"></label>
-      <label class="campo">Data de nascimento<input id="nasc" type="date" autocomplete="bday"></label>
-      <div id="menor" class="aviso" style="background:#FFF6E5;color:#7a4b00">Você tem entre 16 e 17 anos. Para usar o Meu Norte, confirme o consentimento de um responsável:
-        <label style="display:flex;gap:.5rem;margin-top:.5rem;font-weight:600"><input type="checkbox" id="consent"> Tenho autorização do meu responsável.</label></div>
-      <div class="dupla">
-        <label class="campo">Sexo <small class="mini">(opcional)</small>
-          <select id="sexo"><option value="nao_informado">Prefiro não informar</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option></select></label>
-        <label class="campo">Cor/raça <small class="mini">(opcional)</small>
-          <select id="cor"><option value="nao_informado">Prefiro não informar</option><option value="branca">Branca</option><option value="preta">Preta</option><option value="parda">Parda</option><option value="amarela">Amarela</option><option value="indigena">Indígena</option></select></label>
-      </div>
-      <p class="mini" id="lgpd">Guardamos só seu nome, e-mail, data de nascimento e respostas, para montar seu painel. Cor/raça é opcional e usada só em estatísticas gerais (LGPD). A senha é criptografada e você pode apagar tudo quando quiser.</p>
+</div></nav>
+
+<section class="auth">
+  <svg class="toolbg" aria-hidden="true">
+    <use href="#t-estet" x="5%" y="12%" width="74" height="74" opacity=".5"/>
+    <use href="#t-capacete" x="82%" y="14%" width="74" height="74" opacity=".5"/>
+    <use href="#t-capelo" x="10%" y="70%" width="74" height="74" opacity=".5"/>
+    <use href="#t-chave" x="85%" y="73%" width="70" height="70" opacity=".45"/>
+  </svg>
+  <div class="critters" style="z-index:0">
+    <span class="critter hide-sm" style="left:3%;bottom:7%;width:146px"><img src="imagens/iguana.png" alt=""></span>
+    <span class="critter hide-sm" style="right:4%;top:10%;width:116px"><img src="imagens/periquito.png" alt="">
+      <svg class="tool" style="width:44px;top:-6px;left:30px"><use href="#t-capacete"/></svg></span>
+    <span class="critter hide-sm" style="right:5%;bottom:7%;width:150px"><img src="imagens/tartaruga.png" alt=""></span>
+  </div>
+
+  <form class="card" id="form" novalidate>
+    <div class="card-mark"><span class="rose logo-img"></span><b>Meu Norte</b></div>
+    <h2 id="titulo">Bem-vindo(a) de volta</h2>
+    <p class="csub" id="subtitulo">Entre para continuar sua rota de onde parou.</p>
+
+    <div class="abas" role="tablist">
+      <button type="button" role="tab" class="aba" id="ab-login" aria-selected="true">Já tenho conta</button>
+      <button type="button" role="tab" class="aba" id="ab-cad" aria-selected="false">Criar conta</button>
     </div>
-    <label class="campo">E-mail<input id="email" type="email" autocomplete="email" required></label>
-    <label class="campo">Senha<input id="senha" type="password" autocomplete="current-password" minlength="6" required></label>
-    <button class="btn largo" id="enviar" type="submit">Entrar</button>
+
+    <div id="so-cad" hidden>
+      <div class="field"><label for="nome">Nome completo</label>
+        <input class="ctrl" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome"></div>
+      <div class="field"><label for="nasc">Data de nascimento</label>
+        <input class="ctrl" id="nasc" type="date" autocomplete="bday"></div>
+
+      <div class="note info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 11v4M12 8.2v.2"/></svg>
+        <span>Menores de 18 anos (16 e 17) só podem se cadastrar com <b>autorização dos pais ou responsável</b>, conforme o ECA e a LGPD.</span>
+      </div>
+
+      <div class="aviso" id="menor" style="display:none;background:var(--ceu-soft);border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;margin:0 0 16px">
+        Você tem entre 16 e 17 anos. Confirme o consentimento de um responsável:
+        <label style="display:flex;gap:.6rem;margin-top:.6rem;font-weight:600;align-items:flex-start">
+          <input type="checkbox" id="consent" style="margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--ceu)"> Tenho autorização do meu responsável.</label>
+      </div>
+
+      <div class="two">
+        <div class="field"><label for="sexo">Sexo <span class="hint">(opcional)</span></label>
+          <select class="ctrl" id="sexo"><option value="nao_informado">Prefiro não informar</option><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="outro">Outro</option></select></div>
+        <div class="field"><label for="cor">Cor/raça <span class="hint">(opcional)</span></label>
+          <select class="ctrl" id="cor"><option value="nao_informado">Prefiro não informar</option><option value="branca">Branca</option><option value="preta">Preta</option><option value="parda">Parda</option><option value="amarela">Amarela</option><option value="indigena">Indígena</option></select></div>
+      </div>
+      <p class="lgpd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+        Guardamos só seu nome, e-mail, data de nascimento e respostas. Cor/raça é opcional e usada só em estatísticas gerais (LGPD). A senha é criptografada e você pode apagar tudo quando quiser.
+      </p>
+    </div>
+
+    <div class="field"><label for="email">E-mail</label>
+      <input class="ctrl" id="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com"></div>
+    <div class="field"><label for="senha">Senha</label>
+      <input class="ctrl" id="senha" type="password" autocomplete="current-password" minlength="6" required placeholder="Sua senha"></div>
+
+    <div class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> Conexão segura · sua senha fica criptografada</div>
+    <button class="btn btn-primary btn-block btn-lg" id="enviar" type="submit">Entrar</button>
     <p class="aviso" id="aviso" role="alert"></p>
   </form>
-</div></main>
+</section>
+
 <script src="app.js"></script>
 <script>
-MN.cabecalho(document.getElementById("cab"));
 var $=function(i){return document.getElementById(i)};
-
 var cad=false;
-function modo(c){cad=c;$("ab-login").setAttribute("aria-selected",!c);$("ab-cad").setAttribute("aria-selected",c);
- $("so-cad").hidden=!c;$("enviar").textContent=c?"Criar conta":"Entrar";$("senha").autocomplete=c?"new-password":"current-password";$("aviso").className="aviso";}
+function modo(c){cad=c;
+  $("ab-login").setAttribute("aria-selected",!c);$("ab-cad").setAttribute("aria-selected",c);
+  $("so-cad").hidden=!c;
+  $("enviar").textContent=c?"Criar conta":"Entrar";
+  $("senha").autocomplete=c?"new-password":"current-password";
+  $("titulo").textContent=c?"Comece sua jornada":"Bem-vindo(a) de volta";
+  $("subtitulo").textContent=c?"Criar conta é gratuito e leva menos de um minuto.":"Entre para continuar sua rota de onde parou.";
+  $("aviso").className="aviso";}
 $("ab-login").onclick=function(){modo(false)};$("ab-cad").onclick=function(){modo(true)};
+$("nav-login").onclick=function(){modo(false);$("email").focus()};
+$("nav-cad").onclick=function(){modo(true);$("nome").focus()};
 function idade(v){if(!v)return null;var d=new Date(v);return Math.floor((Date.now()-d)/(365.25*864e5));}
-$("nasc") && ($("nasc").onchange=function(){var i=idade($("nasc").value);$("menor").className="aviso"+(i!==null&&i>=16&&i<18?" ver":"");});
+$("nasc").onchange=function(){var i=idade($("nasc").value);$("menor").className="aviso"+(i!==null&&i>=16&&i<18?" ver":"");$("menor").style.display=(i!==null&&i>=16&&i<18)?"block":"none";};
 function proximoApos(){ MN.api("GET","/api/eu").then(function(u){ location.href=u.tem_perfil?"dashboard.html":"pre.html"; }).catch(function(){location.href="pre.html";}); }
 $("form").onsubmit=function(e){e.preventDefault();var av=$("aviso");av.className="aviso";$("enviar").disabled=true;
- if(cad){
-   var corpo={nome:$("nome").value,email:$("email").value,senha:$("senha").value,data_nascimento:$("nasc").value,
-     sexo:$("sexo").value,cor_raca:$("cor").value,consentimento_responsavel:$("consent").checked};
-   MN.api("POST","/api/cadastro",corpo).then(function(d){MN.guardar(d.token,d.usuario.nome);location.href="pre.html";})
-     .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
- } else {
-   MN.api("POST","/api/login",{email:$("email").value,senha:$("senha").value}).then(function(d){MN.guardar(d.token,d.usuario.nome);proximoApos();})
-     .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
- }};
+  if(cad){
+    var corpo={nome:$("nome").value,email:$("email").value,senha:$("senha").value,data_nascimento:$("nasc").value,
+      sexo:$("sexo").value,cor_raca:$("cor").value,consentimento_responsavel:$("consent").checked};
+    MN.api("POST","/api/cadastro",corpo).then(function(d){MN.guardar(d.token,d.usuario.nome);location.href="pre.html";})
+      .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
+  } else {
+    MN.api("POST","/api/login",{email:$("email").value,senha:$("senha").value}).then(function(d){MN.guardar(d.token,d.usuario.nome);proximoApos();})
+      .catch(function(x){av.textContent=x.message;av.className="aviso ver";$("enviar").disabled=false;});
+  }};
 if(MN.token()) location.replace("dashboard.html");
 if(location.hash==="#criar") modo(true);
-
-</script></body></html>
+</script>
+</body></html>

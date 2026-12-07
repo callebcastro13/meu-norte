@@ -1,29 +1,268 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Início | Meu Norte</title><link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css"></head><body>
-<header id="cab"></header>
-
-<div class="hero"><div class="wrap">
-  <h1>Descubra para onde ir na sua carreira</h1>
-  <p>O Meu Norte é uma bússola gratuita que ajuda você a conhecer suas competências e as áreas e profissões que mais combinam com o seu momento de vida. Para jovens, adultos e também para quem já tem estrada.</p>
-  <a class="btn grande" href="entrar.html">Começar agora</a>
-</div></div>
-<main class="wrap">
-  <section class="secao"><h2>Como funciona, em 3 passos</h2>
-    <ol class="passos">
-      <li><b>Conte sobre você</b>Um pré-questionário rápido sobre sua situação, interesses e objetivos.</li>
-      <li><b>Responda o diagnóstico</b>Perguntas escolhidas pro seu perfil — curto e sem enrolação.</li>
-      <li><b>Receba seu norte</b>Áreas compatíveis, profissões (com e sem faculdade) e uma Rota de Desenvolvimento.</li>
-    </ol>
-    <p style="margin-top:1.2rem"><a class="btn" href="entrar.html">Criar meu perfil grátis</a> <a class="btn contorno" href="como-funciona.html">Saber mais</a></p>
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Norte</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="visual.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arara" viewBox="0 0 160 120">
+      <path d="M70 55 C30 30 8 34 0 50 C24 44 46 48 64 62 Z" fill="#12489e"/>
+      <path d="M70 55 C36 38 16 40 6 52 C28 48 48 52 66 64 Z" fill="#2f73c4"/>
+      <path d="M70 56 C44 46 26 48 18 58 C38 56 54 58 68 66 Z" fill="#5a9ff0"/>
+      <path d="M90 55 C130 30 152 34 160 50 C136 44 114 48 96 62 Z" fill="#12489e"/>
+      <path d="M90 55 C124 38 144 40 154 52 C132 48 112 52 94 64 Z" fill="#2f73c4"/>
+      <path d="M90 56 C116 46 134 48 142 58 C122 56 106 58 92 66 Z" fill="#5a9ff0"/>
+      <path d="M74 70 C70 95 72 112 78 120 C82 106 85 88 85 70 Z" fill="#123f86"/>
+      <path d="M80 70 C84 96 90 110 96 118 C92 100 90 84 86 70 Z" fill="#2f73c4"/>
+      <ellipse cx="80" cy="64" rx="16" ry="22" fill="#1b5bbf"/>
+      <circle cx="80" cy="40" r="13" fill="#2466c9"/>
+      <circle cx="82" cy="42" r="6.6" fill="#f2d14a"/>
+      <path d="M90 36 q15 -2 18 7 q-12 5 -19 1 Z" fill="#12233a"/>
+      <circle cx="82" cy="39" r="2.4" fill="#12233a"/>
+    </symbol>
+    <symbol id="t-estet" viewBox="0 0 64 64">
+      <g fill="none" stroke="#1f6fc9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 11v9a9 9 0 0018 0v-9"/><path d="M27 39a14 14 0 0028 0v-6"/></g>
+      <circle cx="18" cy="10" r="4" fill="#1f6fc9"/><circle cx="36" cy="10" r="4" fill="#1f6fc9"/>
+      <circle cx="55" cy="29" r="7.5" fill="#e7a73a"/><circle cx="55" cy="29" r="3.2" fill="#fff"/>
+    </symbol>
+    <symbol id="t-capacete" viewBox="0 0 64 64">
+      <path d="M8 41a24 24 0 0148 0z" fill="#e7a73a"/>
+      <rect x="26" y="15" width="12" height="19" rx="4" fill="#f4c56a"/>
+      <path d="M24 41c0-11 2-19 8-19s8 8 8 19" fill="none" stroke="#c9881f" stroke-width="3"/>
+      <path d="M4 41h56v5a3 3 0 01-3 3H7a3 3 0 01-3-3z" fill="#1f6fc9"/>
+    </symbol>
+    <symbol id="t-chave" viewBox="0 0 64 64">
+      <path d="M45 7a12 12 0 00-15 15L9 43a6 6 0 108 8l21-21A12 12 0 1057 19l-7 7-6-1-1-6z" fill="#64788f"/>
+      <path d="M45 7a12 12 0 00-12 10 12 12 0 0014 14 12 12 0 0010-12l-7 7-6-1-1-6z" fill="#8c9fb5"/>
+      <circle cx="15" cy="47" r="3" fill="#fff"/>
+    </symbol>
+    <symbol id="t-pincel" viewBox="0 0 64 64">
+      <rect x="31" y="4" width="9" height="30" rx="4" transform="rotate(37 35 19)" fill="#1f6fc9"/>
+      <path d="M17 33l12 12c-3 8-13 13-19 13 0-6 3-16 7-25z" fill="#e2623c"/>
+      <path d="M17 33l12 12 5-5-12-12z" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-capelo" viewBox="0 0 64 64">
+      <path d="M16 33v10c0 3 7 6 16 6s16-3 16-6V33l-16 7z" fill="#2b86d9"/>
+      <path d="M3 24L32 12l29 12-29 12z" fill="#0e3f8c"/>
+      <path d="M61 24v15" stroke="#e7a73a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="61" cy="41" r="3.6" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-balanca" viewBox="0 0 64 64">
+      <g stroke="#1f6fc9" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 10v42M19 54h26M13 19h38"/><path d="M13 19L6 35h14zM51 19l-7 16h14z"/></g>
+      <path d="M6 35a9 7 0 0014 0zM44 35a9 7 0 0014 0z" fill="#2b86d9"/>
+      <circle cx="32" cy="10" r="4.2" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-chef" viewBox="0 0 64 64">
+      <path d="M17 35a12 12 0 01-4-23 13 13 0 0123-6 13 13 0 0123 6 12 12 0 01-4 23z" fill="#f2f7ff" stroke="#1f6fc9" stroke-width="3"/>
+      <path d="M17 35h30v11a4 4 0 01-4 4H21a4 4 0 01-4-4z" fill="#2b86d9"/>
+    </symbol>
+    <symbol id="t-laptop" viewBox="0 0 64 64">
+      <rect x="11" y="12" width="42" height="29" rx="4" fill="#0e3f8c"/>
+      <rect x="15" y="16" width="34" height="21" rx="2" fill="#7fb6ec"/>
+      <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 22l-5 5 5 5M37 22l5 5-5 5"/></g>
+      <path d="M4 45h56l-4 7a3 3 0 01-3 2H11a3 3 0 01-3-2z" fill="#2b86d9"/>
+    </symbol>
+    <symbol id="t-micro" viewBox="0 0 64 64">
+      <rect x="16" y="50" width="34" height="7" rx="3.5" fill="#0e3f8c"/>
+      <path d="M26 50c0-9 4-14 11-14" fill="none" stroke="#1f6fc9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M31 10l11 6-8 13-11-6z" fill="#2b86d9"/>
+      <path d="M27 25l6 3-6 11h11" fill="none" stroke="#0e3f8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="37" cy="14" r="3" fill="#e7a73a"/>
+    </symbol>
+    <symbol id="t-lampada" viewBox="0 0 64 64">
+      <path d="M32 7a19 19 0 00-11 34c2 2 3 4 3 7h16c0-3 1-5 3-7A19 19 0 0032 7z" fill="#f4c56a"/>
+      <path d="M32 20v15M26 27l6 4 6-4" fill="none" stroke="#c9881f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 48h16v4a4 4 0 01-4 4h-8a4 4 0 01-4-4z" fill="#2b86d9"/>
+      <path d="M27 56h10" stroke="#0e3f8c" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="t-livro" viewBox="0 0 64 64">
+      <path d="M8 12c8-4 16-4 24 2v40c-8-6-16-6-24-2z" fill="#2b86d9"/>
+      <path d="M56 12c-8-4-16-4-24 2v40c8-6 16-6 24-2z" fill="#0e3f8c"/>
+      <path d="M32 14v40" stroke="#eef4fb" stroke-width="2"/>
+    </symbol>
+    <symbol id="t-marreta" viewBox="0 0 64 64">
+      <rect x="6" y="42" width="48" height="8" rx="4" transform="rotate(-36 30 46)" fill="#9a6a3a"/>
+      <rect x="30" y="8" width="24" height="18" rx="3" transform="rotate(-36 42 17)" fill="#5a708c"/>
+      <rect x="30" y="8" width="8" height="18" rx="3" transform="rotate(-36 34 17)" fill="#8c9fb5"/>
+    </symbol>
+  </defs>
+</svg>
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" data-go="inicio">
+      <span class="rose logo-img" role="img" aria-label="Meu Norte"></span>
+      Meu Norte
+    </a>
+    <div class="nav-links">
+      <button class="lnk txt" data-go="inicio">Início</button>
+      <button class="lnk txt" data-go="inicio" data-anchor="como">Como funciona</button>
+      <button class="lnk" data-go="entrar">Entrar</button>
+      <button class="btn btn-primary" data-go="conta">Criar conta</button>
+    </div>
+  </div>
+</nav>
+<main>
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#05142d"/>
+            <stop offset=".4" stop-color="#113a6b"/>
+            <stop offset=".66" stop-color="#2f5f93"/>
+            <stop offset=".84" stop-color="#6f93bd"/>
+            <stop offset="1" stop-color="#aec4de"/>
+          </linearGradient>
+          <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#f2f7ff"/><stop offset=".5" stop-color="#cfe0f4"/>
+            <stop offset="1" stop-color="#cfe0f4" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bcd4ef"/><stop offset="1" stop-color="#0d2d55"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="760" fill="url(#sky)"/>
+        <circle cx="880" cy="400" r="200" fill="url(#moon)"/>
+        <circle cx="880" cy="400" r="80" fill="#eef5ff"/>
+        <g fill="#eef5ff" opacity=".7">
+          <circle cx="160" cy="90" r="2"/><circle cx="300" cy="150" r="1.6"/>
+          <circle cx="230" cy="220" r="1.4"/><circle cx="90" cy="180" r="1.6"/>
+          <circle cx="1080" cy="120" r="1.6"/><circle cx="1010" cy="70" r="1.4"/>
+          <circle cx="700" cy="110" r="1.5"/><circle cx="560" cy="60" r="1.3"/>
+        </g>
+        <use href="#arara" class="arara-fly" x="560" y="110" width="150" height="112" style="filter:brightness(1.32) saturate(1.15)"/>
+        <use href="#arara" class="arara-fly" x="770" y="66" width="108" height="81" style="animation-delay:-2.5s;filter:brightness(1.32) saturate(1.15)"/>
+        <use href="#arara" class="arara-fly" x="980" y="156" width="120" height="90" style="animation-delay:-4s;filter:brightness(1.32) saturate(1.15)"/>
+        <path d="M0 470 Q220 418 440 452 T880 442 T1200 456 V760 H0 Z" fill="#1c477d" opacity=".9"/>
+        <path d="M0 520 Q260 470 520 505 T1020 498 T1200 512 V760 H0 Z" fill="#143a66"/>
+        <path d="M470 760 L560 505 L690 505 L760 760 Z" fill="url(#river)" opacity=".9"/>
+        <path d="M0 560 Q180 520 360 556 T760 548 T1200 566 V760 H0 Z" fill="#0d2b50"/>
+        <path d="M0 625 Q240 590 480 618 T980 612 T1200 628 V760 H0 Z" fill="#081f3b"/>
+        <g fill="#06182f">
+          <rect x="150" y="548" width="7" height="90" rx="3"/>
+          <path d="M153 552 q-46 -22 -70 -6 q30 -2 68 12 Z"/><path d="M153 552 q46 -22 70 -6 q-30 -2 -68 12 Z"/>
+          <path d="M153 550 q-8 -40 -34 -52 q14 26 28 56 Z"/><path d="M153 550 q8 -40 34 -52 q-14 26 -28 56 Z"/>
+          <rect x="1040" y="560" width="6" height="82" rx="3"/>
+          <path d="M1043 564 q-40 -20 -62 -6 q27 -2 60 11 Z"/><path d="M1043 564 q40 -20 62 -6 q-27 -2 -60 11 Z"/>
+          <path d="M1043 562 q-7 -36 -30 -47 q12 23 25 50 Z"/><path d="M1043 562 q7 -36 30 -47 q-12 23 -25 50 Z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="scrim"></div>
+    <div class="critters" style="z-index:2">
+      <span class="critter hide-sm" style="left:1.5%;bottom:-4px;width:132px">
+        <img src="imagens/tucano.png" alt="">
+        <svg class="tool" style="width:48px;top:-6px;left:40px"><use href="#t-capacete"/></svg>
+      </span>
+      <span class="critter hide-sm" style="right:2.5%;bottom:0;width:116px">
+        <img src="imagens/papagaio.png" alt="">
+      </span>
+    </div>
+    <div class="hero-in">
+      <span class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+        Para Manaus e toda a Amazônia
+      </span>
+      <h1>Encontre o seu <span class="leaf">norte</span>.</h1>
+      <p class="lead">Uma plataforma gratuita que ajuda você a entender suas competências
+        e descobrir caminhos de carreira que combinam com quem você é — com ou sem faculdade.</p>
+      <div class="hero-cta">
+        <button class="btn btn-white btn-lg" data-go="conta">Fazer meu diagnóstico</button>
+        <button class="btn btn-ghost btn-lg" data-go="entrar" style="color:#f6faff;border-color:rgba(255,255,255,.45)">Já tenho conta</button>
+      </div>
+      <div class="trust"><span class="dot"></span> Gratuito · a partir de 16 anos · leva poucos minutos</div>
+    </div>
   </section>
+
+  <section class="band" id="como">
+    <div class="critters">
+      <span class="critter hide-sm" style="right:-22px;bottom:16%;width:118px">
+        <img src="imagens/sapo.png" alt="">
+        <svg class="tool" style="width:48px;top:10px;left:-16px"><use href="#t-estet"/></svg>
+      </span>
+    </div>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">Como funciona</div>
+        <h2>Três passos até a sua rota.</h2>
+        <p>Você não precisa saber o que quer ser. O Meu Norte parte de quem você é hoje
+          e monta um caminho possível a partir daí.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="no">1</div>
+          <h3>Conte sobre você</h3>
+          <p>Um pré-questionário rápido sobre sua rotina, seus interesses e o que você procura.</p>
+          <svg class="ill" viewBox="0 0 64 64"><use href="#t-lampada"/></svg>
+        </article>
+        <article class="step">
+          <div class="no">2</div>
+          <h3>Responda o diagnóstico</h3>
+          <p>Afirmações simples, adaptadas ao seu perfil, para medir suas Hard e Soft skills.</p>
+          <svg class="ill" viewBox="0 0 64 64"><use href="#t-laptop"/></svg>
+        </article>
+        <article class="step">
+          <div class="no">3</div>
+          <h3>Receba sua rota</h3>
+          <p>Áreas e profissões que combinam com você e uma Rota de Desenvolvimento pra evoluir.</p>
+          <svg class="ill" viewBox="0 0 64 64"><use href="#t-capelo"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="manaus">
+    <svg class="toolpat" aria-hidden="true">
+      <use href="#t-estet" x="36" y="40" width="58" height="58" opacity=".85"/>
+      <use href="#t-capacete" x="330" y="96" width="58" height="58" opacity=".85"/>
+      <use href="#t-chave" x="640" y="34" width="56" height="56" opacity=".85"/>
+      <use href="#t-pincel" x="930" y="104" width="56" height="56" opacity=".85"/>
+      <use href="#t-balanca" x="150" y="196" width="56" height="56" opacity=".8"/>
+      <use href="#t-chef" x="520" y="222" width="58" height="58" opacity=".8"/>
+      <use href="#t-micro" x="820" y="206" width="58" height="58" opacity=".8"/>
+      <use href="#t-livro" x="1080" y="60" width="54" height="54" opacity=".85"/>
+    </svg>
+    <div class="critters">
+      <span class="critter hide-sm" style="right:1%;bottom:-6px;width:168px">
+        <img src="imagens/onca.png" alt="">
+        <svg class="tool" style="width:58px;bottom:6px;left:-26px"><use href="#t-marreta"/></svg>
+      </span>
+    </div>
+    <div class="wrap">
+      <div class="kicker" style="color:#8fc0f2">Feito pra nossa região</div>
+      <h2>Carreiras que existem de verdade em Manaus.</h2>
+      <p class="sub">Da logística do polo industrial ao atendimento em saúde, das artes e da
+        dança ao serviço social — mostramos caminhos reais da nossa cidade, não uma lista genérica.</p>
+      <div class="areas">
+        <span class="chip"><span class="s">◆</span> Logística</span>
+        <span class="chip"><span class="s">◆</span> Qualidade e produção</span>
+        <span class="chip"><span class="s">◆</span> Saúde</span>
+        <span class="chip"><span class="s">◆</span> Tecnologia</span>
+        <span class="chip"><span class="s">◆</span> Artes e dança</span>
+        <span class="chip"><span class="s">◆</span> Serviço social</span>
+        <span class="chip"><span class="s">◆</span> Educação</span>
+        <span class="chip"><span class="s">◆</span> Turismo</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="ods"><span class="b">ODS 8</span> Trabalho decente e crescimento econômico</span>
+      <span style="margin-left:auto">Meu Norte · Projeto acadêmico · Manaus/AM</span>
+    </div>
+  </footer>
 </main>
-<footer style="background:var(--escuro);color:#fff;padding:1.4rem 0;margin-top:1rem"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between">
-  <span>Meu Norte — guia de carreira para Manaus</span><span style="opacity:.8">Projeto acadêmico, 2026</span></div></footer>
-<script src="app.js"></script>
 <script>
-MN.cabecalho(document.getElementById("cab"));
-var $=function(i){return document.getElementById(i)};
-if(MN.token()) location.replace("dashboard.html");
-</script></body></html>
+document.addEventListener("click",function(e){var t=e.target.closest("[data-go]");if(!t)return;
+  var g=t.getAttribute("data-go"),a=t.getAttribute("data-anchor");
+  if(g==="inicio"){ if(a){var el=document.getElementById(a); if(el){e.preventDefault();el.scrollIntoView({behavior:"smooth"});}} }
+  else if(g==="entrar"){ location.href="entrar.html"; }
+  else if(g==="conta"){ location.href="entrar.html#criar"; }
+});
+</script>
+</body></html>

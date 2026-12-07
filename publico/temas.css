@@ -1,0 +1,31 @@
+/* ===== Telas internas: fundo de imagem + blocos em efeito vidro ===== */
+.tema-arara,.tema-rio,.tema-painel{background-attachment:fixed;background-position:center;background-size:cover;background-repeat:no-repeat}
+.tema-arara{background-color:#e9c860;background-image:url("imagens/fundo-arara.jpg")}
+.tema-rio{background-color:#cdd9c4;background-image:url("imagens/fundo-rio.jpg")}
+.tema-painel{background-color:#e7efe1;background-image:url("imagens/fundo-rio.jpg")}
+/* véu para leitura */
+.tema-arara::before,.tema-rio::before,.tema-painel::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.tema-arara::before{background:linear-gradient(180deg,rgba(233,200,96,.20),rgba(255,255,255,.34))}
+.tema-rio::before{background:linear-gradient(180deg,rgba(18,55,38,.30),rgba(255,255,255,.32))}
+.tema-painel::before{background:rgba(255,255,255,.60)}
+/* boto nadando no cantinho */
+.tema-rio::after,.tema-arara::after{content:"";position:fixed;right:1.5%;bottom:2%;width:118px;height:190px;z-index:-1;pointer-events:none;background:url("imagens/boto.png") center bottom/contain no-repeat;filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
+@media(max-width:620px){.tema-rio::after,.tema-arara::after{width:80px;height:128px;opacity:.92}}
+/* header translúcido */
+.tema-arara header,.tema-rio header,.tema-painel header{background:rgba(255,255,255,.64);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(255,255,255,.5)}
+/* VIDRO nas telas de pergunta (pré-questionário e diagnóstico) */
+.tema-arara main.passo,.tema-rio main.passo{min-height:auto;margin:2.4rem auto;padding:2rem 1.7rem;
+  background:rgba(255,255,255,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.7);border-radius:28px;box-shadow:0 26px 64px -26px rgba(8,30,60,.55)}
+.tema-arara main.passo .card,.tema-rio main.passo .card{background:transparent;border:0;padding:0}
+.tema-arara .opcao,.tema-rio .opcao{background:rgba(255,255,255,.85);border-color:rgba(255,255,255,.8)}
+.tema-arara .opcao:hover,.tema-rio .opcao:hover{background:#fff;border-color:var(--azul)}
+.tema-arara .prog,.tema-rio .prog{background:rgba(255,255,255,.5)}
+/* PAINEL: cartões levemente translúcidos, mas bem legíveis */
+.tema-painel .card,.tema-painel .tile,.tema-painel .rota-card,.tema-painel details.faq,.tema-painel .media,.tema-painel .numero{background:rgba(255,255,255,.88)}
+.tema-painel .hero{background:linear-gradient(135deg,rgba(18,100,230,.93),rgba(10,46,115,.93))}
+/* celular: opções em 1 coluna (não vazar) + menos padding no vidro */
+@media(max-width:620px){
+  .tema-arara .opcoes.duas,.tema-rio .opcoes.duas{grid-template-columns:1fr}
+  .tema-arara main.passo,.tema-rio main.passo{padding:1.4rem 1.1rem;margin:1.4rem auto;border-radius:22px}
+}
