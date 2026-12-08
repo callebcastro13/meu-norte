@@ -1,12 +1,9 @@
-# 📖MEU NORTE: GUIA DE CARREIRA PARA JOVENS E ADULTOS 
- Meu Norte, uma plataforma web de orientação profissional que tem como objetivo auxiliar jovens e adultos a compreenderem seu perfil de competências e identificarem possibilidades para o desenvolvimento de sua trajetória profissional.
+📖 Meu Norte: Guia de Carreira para Jovens e Adultos
+ Meu Norte é uma plataforma web de orientação profissional que tem como objetivo auxiliar jovens e adultos a compreenderem seu perfil de competências e a identificarem possibilidades para o desenvolvimento de sua trajetória profissional. A plataforma é voltada ao público a partir dos 16 anos; adolescentes de 16 e 17 anos precisam da autorização de seus responsáveis, conforme a LGPD e o ECA.
 
+🎥 Vídeo de Apresentação do Projeto
 
-#🎥 Vídeo de Apresentação do Projeto
-
-📌 Assista ao vídeo oficial de apresentação do Meu Norte: 👉 https://youtu.be/1uilcsrHROA 
-
-# 📸 **Capturas de Tela**
+📌 Assista ao vídeo oficial de apresentação do Meu Norte: 👉 https://youtu.be/1uilcsrHROA
 
 # **Tela Inicial**
 
@@ -27,111 +24,122 @@
 
 
 # 🚀 Funcionalidades
-```text
-✅ Cadastrar e Gerenciar Perfil
 
-✅ Realizar Diagnóstico de Skills
+✅ Cadastrar e gerenciar perfil
+✅ Realizar diagnóstico de competências (Hard e Soft Skills)
+✅ Analisar aderência a áreas e profissões
+✅ Mapear lacunas de competências
+✅ Gerar uma Rota de Desenvolvimento personalizada
+✅ Acompanhar a evolução em um painel (dashboard)
 
-✅ Analisar Aderência Profissional
-
-✅ Páginas dinâmicas e interativas
-
-✅ Mapear Lacunas de Competências
-
-✅ Exibir Dashboard de Evolução
-```
 # 🧩 Estrutura do Projeto
 
-```text
-Site_Meu_Norte/
-├── index.html            # Página inicial
-├── login.html            # Página de login
-├── cadastro.html         # Página de cadastro
-├── styles.css            # Estilos principais
-├── login-styles.css      # Estilos da tela de login
-├── cadastro-styles.css   # Estilos do formulário de cadastro
-├── script.js             # Scripts principais
-├── firebase-config.js    # Configuração do Firebase
-├── menu-fix.js           # Correção do menu lateral
-├── imagens/              # Ícones e logotipos
-└── FIREBASE_SETUP.md     # Instruções de configuração do Firebase
-```
-
+Meu_Norte2.0/
+├── servidor.js          # Servidor Node.js e rotas da API REST
+├── db.js                # Conexão com o PostgreSQL
+├── config.js            # Constantes e configurações do pré-questionário
+├── package.json
+├── .env                 # Variáveis de ambiente (NÃO vai para o GitHub)
+├── banco/
+│   ├── esquema.sql      # Criação das tabelas
+│   └── seed.sql         # Dados: 22 áreas, 146 profissões, 90 perguntas
+└── publico/             # Front-end servido estaticamente
+    ├── index.html       # Tela inicial
+    ├── entrar.html      # Login e cadastro
+    ├── pre.html         # Pré-questionário
+    ├── diagnostico.html # Diagnóstico
+    ├── dashboard.html   # Painel (Meu Norte)
+    ├── estilo.css       # Estilos principais
+    ├── visual.css       # Estilos das telas iniciais
+    ├── temas.css        # Temas das telas internas
+    ├── app.js           # Scripts e consumo da API
+    └── imagens/         # Logo e ilustrações regionais
+    
 # 🛠 Tecnologias Utilizadas
 
 | Tecnologia | Finalidade no projeto |
 | :--- | :--- |
 | **HTML5** | Estruturação das páginas e formulários |
-| **CSS3** | Estilização, layout e responsividade |
-| **JavaScript** | Interatividade e lógica da aplicação |
-| **Bootstrap** | Componentes e apoio de layout |
-| **Firebase** | Autenticação, banco/serviços e configuração |
-| **PostgreSQL / SQLite** | Persistência e consultas de dados |
-| **GitHub / VSCODROID** | Versionamento e edição de código |
+| **CSS3** | Estilização, layout, responsividade e efeitos (glassmorphism) |
+| **JavaScript** (vanilla) | Interatividade e consumo da API |
+| **SVG** | Gráficos do painel de acompanhamento |
+| **Node.js** | Servidor back-end e API REST própria |
+| **PostgreSQL (Neon)** | Banco de dados relacional na nuvem |
+| **Render** | Hospedagem e publicação do site na internet |
+| **Git / GitHub** | Versionamento e hospedagem do código |
+| **VSCodroid** | Edição de código (desenvolvimento em tablet Android) |
 
 # ⚙ Pré-requisitos
 
 * Navegador web atualizado (Chrome, Edge, Firefox etc.)
-* Conta e projeto configurados no **Firebase** (conforme `FIREBASE_SETUP.md`)
-* Ambiente de desenvolvimento ou servidor local (ex.: VS Code / VSCODROID, Live Server)
+* **Node.js** 20.6 ou superior
+* Um banco de dados **PostgreSQL** (recomendado: **Neon**, gratuito)
 
 # ⚙ Configuração
 
-1. Certifique-se de ter o **Node.js** instalado em seu ambiente para executar o servidor back-end e a API REST.
-2. Configure o projeto e as credenciais no console do **Firebase**, inserindo as chaves correspondentes no arquivo `firebase-config.js` (consulte `FIREBASE_SETUP.md` para instruções detalhadas).
-3. Verifique o banco de dados relacional (**SQLite** em ambiente local ou **PostgreSQL** na versão em nuvem) para garantir o armazenamento das afirmações, pesos das competências e histórico de diagnósticos.
+1. Certifique-se de ter o **Node.js** instalado para executar o servidor back-end e a API REST, e rode `npm install` para instalar as dependências.
+2. Crie um banco de dados **PostgreSQL** (ex.: **Neon**), copie a *string de conexão* e coloque no arquivo `.env`, na variável `DATABASE_URL` (use o `.env.example` como modelo). O `.env` não é enviado ao GitHub.
+3. No editor SQL do banco, rode `banco/esquema.sql` (cria as tabelas) e `banco/seed.sql` (insere as afirmações, os pesos das competências e o catálogo de 22 áreas e 146 profissões). O **PostgreSQL** armazena as afirmações, os pesos das competências e o histórico de diagnósticos.
 
-# 🔍​ Como Executar o Projeto
+# 🔍 Como Executar o Projeto
 
-# Opção 1: Diretamente no Navegador
+## Opção 1: Acessar online (já publicado)
 
-```bash
-# Clone o repositório
-git clone [https://github.com/seu-usuario/meu-norte.git](https://github.com/seu-usuario/meu-norte.git)
+O Meu Norte está no ar e pode ser usado direto no navegador:
 
-# Navegue até a pasta do projeto
-cd meu-norte
+👉 **https://meu-norte-hv84.onrender.com**
 
-# Inicie o servidor Node.js (API REST + SQLite)
-node server.js
-```
+> No plano gratuito, o primeiro acesso após um período parado pode levar alguns segundos para carregar.
 
-Acesse `http://localhost:3000` (ou a porta configurada no seu servidor) no navegador.
-
-# Opção 2: Com Servidor Local
+## Opção 2: Rodar localmente
 
 ```bash
 # Clone o repositório
-git clone [https://github.com/seu-usuario/meu-norte.git](https://github.com/seu-usuario/meu-norte.git)
+git clone https://github.com/callebcastro13/meu-norte.git
 
-# Navegue até a pasta
+# Entre na pasta do projeto
 cd meu-norte
 
-# Inicie um servidor local simples (opcional)
-npx live-server
+# Instale as dependências
+npm install
+
+# Inicie o servidor (API REST + PostgreSQL)
+node --env-file=.env servidor.js
 ```
 
-Ou abra diretamente o arquivo `index.html` no navegador.
+Acesse `http://localhost:8080` no navegador.
 
 # 📋 Funcionalidades Detalhadas
 
 ### Perfil e Acesso
-* Cadastro e gerenciamento de perfil profissional (formação, experiências, interesses e objetivos)
-* Tela de login e cadastro integradas com **Firebase**
-* Armazenamento local no navegador para uso rápido do protótipo sem barreiras pagas
+* Cadastro e gerenciamento de perfil (situação, escolaridade, objetivos e interesses)
+* Login e cadastro com senha criptografada (**scrypt**) e sessão por **token (Bearer)**
+* Adolescentes de 16 e 17 anos precisam de autorização do responsável (ECA/LGPD); cor/raça é opcional e usada apenas em estatísticas gerais
 
 ### Diagnóstico de Competências (Hard Skills & Soft Skills)
-* Questionário adaptativo que sorteia **12 afirmações** de um banco de **40 questões**, priorizando as ainda não respondidas
-* Avaliação em escala de **1 a 5** contemplando habilidades técnicas (Hard Skills) e comportamentais (Soft Skills)
-* Cálculo automático de médias por categoria e análise de aderência com **7 áreas profissionais** a partir de pesos específicos
+* Pré-questionário que personaliza o diagnóstico de acordo com o perfil do usuário
+* Questionário adaptativo que seleciona até **16 afirmações** de um banco de **90 questões**, priorizando as dimensões do perfil
+* Avaliação em escala de **1 a 5** em **30 dimensões** (Hard Skills, Soft Skills e Interesses)
+* Cálculo automático de aderência a **22 áreas do conhecimento** e **146 profissões**, a partir de pesos específicos
 
 ### Mapeamento de Lacunas e Rota de Desenvolvimento
-* Classificação automática das competências em **Pontos Fortes**, **Em Evolução** e **Lacunas**
-* Geração de uma **Rota de Desenvolvimento** personalizada com recomendações práticas focadas nas competências de menor pontuação
+* Identificação das competências de menor pontuação
+* Geração de uma **Rota de Desenvolvimento** personalizada, focada nas competências a desenvolver
 * Caráter orientativo e não determinístico, permitindo ao usuário escolher quais metas deseja assumir
 
-### Dashboard de Evolução e Acessibilidade
-* Visualização interativa dos resultados por meio de gráficos leves desenhados em **SVG** (anéis de progresso, radar de áreas e gráfico de evolução)
-* Histórico completo dos diagnósticos realizados para acompanhamento contínuo
-* Interface responsiva (adaptada para celulares e desktops) com recursos de acessibilidade conforme diretrizes **WCAG 2.2** (como ajuste de tamanho de fonte `A+`/`A-`)
+### Dashboard de Evolução
+* Visualização dos resultados por meio de gráficos leves desenhados em **SVG**
+* Histórico dos diagnósticos realizados para acompanhamento contínuo
+* Interface responsiva, adaptada para celulares e computadores
 
+# 👥 Equipe
+
+Projeto desenvolvido por:
+
+* **Calleb dos Santos Castro**
+* **Vinícius Eduardo Evangelista da Cruz**
+* **Vitor Bernardo Lima Rodrigues**
+
+**Orientação:** Prof.ª Luana Magalhães Leal
+**Instituição / Curso:** _a preencher_
+**Ano:** 2026
