@@ -23,4 +23,4 @@ function render(){var h=dados.eixos.map(function(e){var cs=e.carreiras.filter(fu
 $("semdip").onchange=function(){filtro=this.checked;render();};
 MN.api("GET","/api/areas").then(function(d){dados=d;render();}).catch(function(x){$("lista").innerHTML='<p class="aviso ver">'+MN.esc(x.message)+'</p>';});
 
-</script></body></html>
+</script><script src="acessibilidade.js"></script></body></html>

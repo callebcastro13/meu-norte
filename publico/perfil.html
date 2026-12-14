@@ -31,4 +31,4 @@ MN.api("GET","/api/eu").then(function(u){
 }).catch(function(){location.replace("entrar.html");});
 $("apagar").onclick=function(){if(confirm("Isso apaga sua conta, diagnósticos e rota para sempre. Continuar?"))MN.api("DELETE","/api/eu").then(function(){MN.sair();location.href="index.html";}).catch(function(x){alert(x.message);});};
 
-</script></body></html>
+</script><script src="acessibilidade.js"></script></body></html>

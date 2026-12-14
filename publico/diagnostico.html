@@ -57,4 +57,4 @@ $("ver").onclick=function(){$("ver").disabled=true;$("ver").textContent="Calcula
  MN.api("POST","/api/diagnostico",{respostas:perguntas.map(function(p){return{id:p.id,nota:resp[p.id]};})}).then(function(){location.href="dashboard.html";})
   .catch(function(x){$("aviso2").textContent=x.message;$("aviso2").className="aviso ver";$("ver").disabled=false;$("ver").textContent="Ver meu norte";});};
 
-</script></body></html>
+</script><script src="acessibilidade.js"></script></body></html>

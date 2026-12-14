@@ -35,4 +35,4 @@ MN.api("GET","/api/painel").then(function(d){
   MN.api("PATCH","/api/rota/"+e.id,{concluida:cb.checked}).catch(function(x){cb.checked=!cb.checked;alert(x.message);});};
 }).catch(function(x){if(x.status===401)location.replace("entrar.html");});
 
-</script></body></html>
+</script><script src="acessibilidade.js"></script></body></html>
